@@ -1,0 +1,211 @@
+html:not(.pagina-buzon) * {
+  font-family: "Comic Sans MS", "Comic Sans", cursive !important;
+}
+
+html:not(.pagina-buzon),
+html:not(.pagina-buzon) body {
+  margin: 0;
+  background-color: #ffffff;
+  color: #363636;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.barra-navegacion {
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.enlace-menu {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  border-right: 1px solid #dbdbdb;
+}
+
+.enlace-menu:last-child {
+  border-right: none;
+}
+
+.seccion-centrada {
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.label-sugerencia {
+  color: #ffe08a;
+}
+
+.boton-flotante {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  font-size: 24px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.borde-curvo {
+  border-radius: 6px;
+}
+
+.caja-modal {
+  max-width: 400px;
+  width: 90%;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.borde-estandar {
+  border: 2px solid #dbdbdb;
+}
+
+.borde-advertencia {
+  border: 2px solid #ffe08a;
+}
+
+.figura-responsiva {
+  width: 100%;
+  height: auto;
+}
+
+.imagen-recortada {
+  border-radius: 8px;
+  max-height: 250px;
+  object-fit: cover;
+}
+
+.gif-exito {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+}
+
+.footer {
+  background-color: #363636;
+  color: #ffffff;
+  text-align: center;
+  padding: 25px;
+  border-top: 3px solid #dbdbdb;
+  margin-top: 50px;
+}
+
+.footer p,
+.footer strong {
+  color: #ffffff;
+}
+
+.header {
+  background-color: #a8c3a0;
+  color: #ffffff;
+  text-align: center;
+  padding: 25px;
+  border-top: 3px solid #dbdbdb;
+}
+
+.subBuzon {
+  font-weight: bold;
+  font-size: large;
+}
+#root {
+  width: 100%;
+}
+html:not(.pagina-buzon) #root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.zona-estrecha {
+  max-width: 560px !important;
+}
+.ficha > * + * {
+  margin-top: 0.6rem;
+}
+.foto-producto,
+.sin-foto {
+  width: 100%;
+  height: 105px;
+  object-fit: contain;
+}
+.registro {
+  border-bottom: 1px solid #ddd;
+  overflow-wrap: anywhere;
+}
+.registro .buttons {
+  margin-top: 0.5rem;
+}
+.marca {
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.titulo-otra-pagina {
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+.caja-contenido {
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+.imagen-foca {
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.tarjeta-sugerencia {
+  background-color: #ffe5e5;
+  border-radius: 6px;
+  border: 1px solid #ffb3b3;
+}
+.contenedor-buzon {
+  max-width: 600px;
+}
+
+/* Colores y distribución de la tienda */
+html:not(.pagina-buzon) {
+  --bulma-primary-h: 139deg;
+  --bulma-primary-s: 25%;
+  --bulma-primary-l: 30%;
+  --bulma-family-primary: Arial, sans-serif;
+}
+html:not(.pagina-buzon), html:not(.pagina-buzon) body { background: #f7f5ef; }
+.header { background: #a8c3a0; border: 0; padding: 1.5rem; }
+.header .title { color: #293c32; margin: 0; }
+.barra-navegacion { max-width: 1100px; width: calc(100% - 2rem); }
+.enlace-menu { color: #293c32; border: 0; }
+.enlace-menu:hover { background: #e4eddf; color: #293c32; }
+.enlace-carrito { background: #293c32; color: white; font-weight: bold; }
+.oferta-semestre { background: #e4eddf; padding: 2rem; }
+.oferta-semestre .title, .oferta-semestre .subtitle { color: #293c32; }
+.imagen-oferta { width: 100%; max-height: 300px; object-fit: contain; border-radius: 10px; }
+.foto-producto, .sin-foto { height: 190px; background: #f7f5ef; border-radius: 8px; }
+.ficha { height: 100%; }
+.gif-ardilla { max-height: 200px; max-width: 100%; }
+.linea-carrito { display: flex; align-items: center; gap: 1rem; }
+.foto-carrito { width: 115px; height: 115px; object-fit: contain; background: #f7f5ef; border-radius: 8px; flex-shrink: 0; }
+.sin-foto-carrito { display: grid; place-items: center; }
+.detalle-carrito { flex: 1; min-width: 0; }
+.footer { margin-top: auto; background: #293c32; }
+@media (max-width: 480px) {
+  .foto-carrito { width: 80px; height: 80px; }
+  .oferta-semestre { padding: 1rem; }
+  .oferta-semestre .title { font-size: 1.6rem; }
+}
+
+/* Accesos y perfil */
+.cabecera-tienda { max-width: 1100px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.accesos-cuenta { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+.acceso-cuenta { display: flex; flex-direction: column; align-items: center; gap: .3rem; color: #293c32; background: transparent; border: 0; cursor: pointer; font-size: .9rem; }
+.acceso-cuenta svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.acceso-cuenta:hover { color: #fff; }
+.perfil-cuenta { width: 100%; max-width: 1100px !important; }
+.resumen-cuenta { height: 100%; border: 1px solid #dce5d8; }
+.resumen-cuenta strong { display: block; margin-top: .7rem; color: #293c32; font-size: 1.15rem; }
+.titulo-perfil { background: #e4eddf; color: #293c32; padding: .8rem; margin-bottom: 1rem; font-weight: bold; }
+@media (max-width: 600px) { .cabecera-tienda { flex-direction: column; } .accesos-cuenta { justify-content: center; gap: .8rem; } }
