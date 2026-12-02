@@ -1,76 +1,118 @@
-# Subdirección del kizazo · tienda de la Evaluación 1
+# Subdirección del Kizazo - Tienda Online
 
-Proyecto React con Bulma y Atomic Design. Conserva las cuatro páginas anteriores, el GIF, el video, la foca, los textos y el buzón local. Las nuevas vistas utilizan el mismo encabezado, navegación y pie. Son nueve entradas HTML en Vite; producto, registro, artículos y detalles se seleccionan por URL.
+## Descripción del proyecto
 
-## Organización del código
+Proyecto de Desarrollo Fullstack II correspondiente a una tienda online de productos relacionados con "memes". La aplicación permite consultar productos, registrar usuarios, gestionar el carrito, realizar compras simuladas y administrar productos, usuarios y compras según el perfil de cada usuario.
 
-React administra las vistas y el estado. Bulma es la única biblioteca de estilos: sus columnas, contenedores, botones, formularios y utilidades resuelven la interfaz. `src/styles/style.css` conserva únicamente ajustes del tema original y dimensiones particulares; no contiene otro sistema de cuadrículas. No se utilizan Bootstrap, Tailwind ni bibliotecas de componentes visuales.
+## Tecnologías utilizadas
 
-| Carpeta | Responsabilidad |
+- React
+- JavaScript
+- JSX
+- Bulma
+- CSS
+- Vite
+- Axios
+- CORS
+- Atomic Design
+- Jasmine
+- Karma
+- Testing Library
+- Git y GitHub
+
+## Organización del proyecto
+
+El frontend utiliza la metodología Atomic Design para organizar y reutilizar los componentes de la interfaz.
+
+| Carpeta | Descripción |
 |---|---|
-| `src/components/atoms` | Controles básicos: Boton, Entrada, Imagen y Selector. |
-| `src/components/molecules` | Grupos pequeños: campos con etiqueta y error, fichas, tarjetas y menú administrativo. |
-| `src/components/organisms` | Secciones completas: navegación, formularios y catálogo. |
-| `src/components/templates` | Plantilla común con encabezado, navegación y pie. |
-| `src/components/pages` | Composición de cada página y coordinación de sus acciones. |
-| `src/context` | Catálogo, sesión y carrito compartidos entre componentes. |
-| `src/services` | Solicitudes HTTP, almacenamiento del carrito, validación y datos de referencia. |
-| `server` y `api` | Persistencia, autenticación, autorización y operaciones del servidor. |
-| `tests` | Pruebas organizadas por nivel de componentes, más servicios e integración HTTP. |
-| `scripts` | Preparación local, compilación e inventario de las pruebas. |
+| `src/components/atoms` | Componentes básicos, como botones, imágenes y entradas de texto. |
+| `src/components/molecules` | Combinación de componentes básicos, como campos de formularios y fichas de productos. |
+| `src/components/organisms` | Secciones completas, como navegación, formularios y catálogo. |
+| `src/components/templates` | Estructura general de las páginas. |
+| `src/components/pages` | Páginas de la aplicación. |
+| `src/context` | Gestión del estado del catálogo, sesión y carrito. |
+| `src/services` | Comunicación con la API, almacenamiento y validaciones. |
+| `src/styles` | Estilos personalizados de la aplicación. |
+| `public` | Imágenes y recursos de la tienda. |
+| `tests` | Pruebas de componentes y funciones. |
+| `scripts` | Scripts de compilación y pruebas. |
+| `server` y `api` | Servidor local para desarrollo y demostración. |
 
-Una página utiliza PlantillaPagina y compone organismos y moléculas; estos reutilizan átomos. Por ejemplo, FormularioTienda utiliza CampoSeleccion, que combina una etiqueta, un Selector y el mensaje de error. Inicio y Tienda reutilizan CatalogoProductos, que presenta las mismas FichaProducto. Los servicios y el contexto se mantienen fuera de Atomic Design porque no son elementos visuales.
+## Funcionalidades
 
-La reorganización mantiene los datos, las validaciones, las funciones y las imágenes. Los comentarios se limitan a aclaraciones técnicas. Los iconos y textos originales de la interfaz se conservan.
+- Registro e inicio de sesión.
+- Visualización del catálogo de productos.
+- Consulta del detalle de productos.
+- Gestión del carrito de compras.
+- Finalización de compra simulada.
+- Perfil de usuario e historial de compras.
+- Panel de administración.
+- Gestión de productos y usuarios.
+- Consulta de compras.
+- Formulario de contacto.
 
-## Ejecutar en tu equipo
+Las compras son simuladas y no requieren datos bancarios ni tarjetas.
 
-Usa Node 22.12+ o Node 24. Abre una terminal en la carpeta **NombreRepositorio**, junto a este archivo:
+## Perfiles de usuario
 
-```sh
+| Rol | Permisos |
+|---|---|
+| Administrador | Gestión de productos, usuarios y compras. |
+| Vendedor | Consulta de productos y compras. |
+| Cliente | Consulta del catálogo, gestión del carrito y realización de compras. |
+
+Los permisos deben ser validados por el backend.
+
+## Integración con el backend
+
+El frontend está preparado para comunicarse mediante Axios con una API REST desarrollada en Java 17 y Spring Boot.
+
+El backend utiliza Spring Security, JWT, Maven y Swagger.
+
+La comunicación se realiza mediante solicitudes HTTP y datos en formato JSON.
+
+| Método | Endpoint del backend | Descripción |
+|---|---|---|
+| POST | `/api/v1/auth/login` | Inicio de sesión. |
+| POST | `/api/v1/auth/register` | Registro de usuarios. |
+| GET | `/api/v1/productos` | Consulta de productos. |
+| POST | `/api/v1/productos` | Registro de productos. |
+| PUT | `/api/v1/productos/{id}` | Actualización de productos. |
+| DELETE | `/api/v1/productos/{id}` | Eliminación de productos. |
+| GET | `/api/v1/usuarios` | Consulta de usuarios. |
+| POST | `/api/v1/boletas` | Registro de compras. |
+| GET | `/api/v1/boletas` | Consulta de compras. |
+| GET | `/api/v1/boletas/mis-boletas` | Historial de compras del usuario. |
+
+La API local se conserva para desarrollo y demostración. La integración con Spring Boot requiere configurar la dirección del servidor y comprobar la compatibilidad de los endpoints.
+
+## Instalación y ejecución
+
+Requisitos:
+
+- Node.js 22.12 o superior.
+- npm.
+- Git.
+
+Instalar las dependencias:
+
+```bash
 npm ci
+```
+
+Ejecutar el proyecto:
+
+```bash
 npm run dev
 ```
 
-Abre la dirección que indique Vite. No abras el HTML con doble clic. Al primer arranque se crea una contraseña aleatoria en **.env.local** y se imprime una sola vez en la terminal. El correo local inicial es **admin@duoc.cl**. Si ya configuraste ADMIN_EMAIL y ADMIN_PASSWORD se respetan tus valores. El usuario inicial se crea en el primer acceso al servicio, solo si el almacén aún está vacío. Cambiar esas variables después no restablece una cuenta existente. Nunca subas .env.local a GitHub.
+Abrir en el navegador la dirección indicada por Vite.
 
-1. **Cliente:** Tienda → detalle → Añadir → Carrito → Inicia sesión para comprar → Crear una cuenta. Al registrarte desde el carrito vuelves al pedido. Confirmar genera una orden y descuenta stock; no realiza ningún cobro.
-2. **Administrador:** Ingresar → Mi cuenta → Abrir administración. El menú contiene Productos, Usuarios, Órdenes y Mensajes. Crea o edita un producto, vuelve a Tienda y comprueba el cambio. Las bajas requieren confirmación.
-3. **Vendedor:** créalo desde Usuarios con ese perfil. Cierra sesión y entra con su cuenta. Solo verá Productos y Órdenes en el panel; puede consultar el detalle, no modificar datos ni comprar.
-4. **Contacto:** un envío válido queda en Mensajes del administrador. No se envían correos. Las sugerencias del buzón original siguen guardándose en el navegador.
-5. **Nosotros y Blog:** accesibles desde el menú. El blog contiene dos notas, cada una con detalle.
+## Variables de entorno
 
-Para revisar producción localmente:
+Para la conexión con el backend REST se utiliza la configuración de entorno del frontend.
 
-```sh
-npm run build
-npm run preview
-```
-
-Vite sirve la pequeña API Node tanto en desarrollo como en preview. El archivo de datos predeterminado se ubica fuera del repositorio, en .subdireccion-tienda dentro de tu carpeta de usuario, separado por ruta del proyecto. En local usa un solo proceso de servidor por almacén. Puedes definir TIENDA_DB con la ruta de otro archivo para una demostración aislada. Usa datos ficticios para la evaluación.
-
-## GitHub y Vercel
-
-El ZIP mantiene NombreRepositorio como carpeta de la aplicación. Copia su contenido sobre la carpeta homónima de tu rama; revisa el diff y conserva la carpeta .git de tu repositorio. Esta entrega no publica cambios automáticamente.
-
-En Vercel, Root Directory = **NombreRepositorio**, framework Vite, build **npm run build**, salida **dist**. El directorio **api/** debe permanecer junto al package.json en el repositorio; solo subir dist no incluye el servidor. La función api/index.js atiende las solicitudes del cliente. Para persistir en el despliegue, configura estas variables privadas y vuelve a desplegar:
-
-| Variable | Valor |
-|---|---|
-| ADMIN_EMAIL | Correo inicial con uno de los tres dominios del anexo. |
-| ADMIN_PASSWORD | Contraseña inicial de 4–10 caracteres (regla académica); utiliza 10 aleatorios. |
-| UPSTASH_REDIS_REST_URL | Endpoint HTTPS de una base Redis Upstash para el proyecto. |
-| UPSTASH_REDIS_REST_TOKEN | Token privado de lectura y escritura para esa base. |
-
-No llevan prefijo VITE_. Usa una base independiente para previews si quieres separar sus pedidos. En Vercel el servidor exige almacenamiento remoto: no guarda pedidos en un archivo temporal. El adaptador escribe con comparación atómica para evitar sobreventa; es una implementación pequeña para esta evaluación. El despliegue remoto requiere configuración y comprobación por el dueño del proyecto.
-
-## Verificación y documentación
-
-```sh
-npm run test:dom
-npm run test:api
-npm run build
-```
-
-TESTING.md describe las pruebas. ERS.md relaciona las reglas del anexo con lo implementado. El carrito utiliza la clave tienda.carrito.v1. El servidor calcula el total a partir de su catálogo y descuenta existencias solo al confirmar. No hay pasarela de pago ni datos de tarjetas.
-
+```env
+VITE_API_MODO=rest
+VITE_API_BASE_URL=http://
